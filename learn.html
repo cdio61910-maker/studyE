@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>學習站</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--bg:#000;--card:#0c0b09;--ink:#f3ecd9;--mut:#a39a86;--line:rgba(212,167,58,.22);--acc:#e8c468;--pill:#221a07;--ok:#7fd49a;--bad:#ef7d72;--warn:#f2c14e;--gg:linear-gradient(135deg,#f6e08f,#d9ae45 50%,#a97c1f);--edge:linear-gradient(135deg,#f6e08f,#b8892b 45%,#f2cf6b 70%,#8a6a1f);--on-g:#1a1405;--tg:linear-gradient(90deg,#f7e08a,#d4a73a);color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#000;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--edge)}
+h1{font-size:19px;margin:0;font-weight:600}
+#plw{position:sticky;top:calc(env(safe-area-inset-top,0px) + 49px);z-index:15;background:#000;padding:8px 14px}
+#plw .fr{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}
+#plw iframe,#pl{position:absolute;inset:0;width:100%;height:100%;border:0}
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px))}
+.msg{color:var(--mut);text-align:center;padding:30px 10px}
+.box{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;border-radius:16px;padding:16px;margin:0 0 14px}
+.box h2{margin:0 0 10px;font-size:18px}
+.zh{color:var(--mut)}
+.s{font-size:13px}
+input[type=text],input[type=password],input[type=url],textarea{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;margin:6px 0}
+textarea{resize:vertical;min-height:80px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+button{font:inherit;color:var(--ink)}
+.go{display:block;width:100%;border:0;background:var(--gg);color:var(--on-g);border-radius:12px;font-size:16px;font-weight:600;padding:12px;margin-top:10px}
+.go.alt{background:none;border:1px solid var(--acc);color:var(--acc)}
+.sm{border:1px solid var(--line);background:none;border-radius:10px;padding:6px 12px;font-size:14px}
+.sm.on{background:var(--pill);border-color:var(--acc);color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;padding:2px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:7px 0;border-radius:8px;font-size:15px}
+.seg button.on{background:var(--gg);color:var(--on-g);font-weight:600}
+.ls{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;border-radius:14px;padding:14px;margin:0 0 10px}
+.ls b{display:block;font-size:16px}
+.ls span{color:var(--mut);font-size:13px}
+.sn{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px}
+.sn.on{background:rgba(232,196,104,.08);border-radius:10px;padding-left:6px;padding-right:6px}
+.sn .pl{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--acc);padding:0}
+.sn .tx{flex:1;min-width:0}
+.w{border-bottom:1px dotted var(--mut);cursor:pointer}
+.big{font-size:20px;line-height:1.6;margin:6px 0 10px}
+.pat{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.pat i{display:block;height:100%;background:var(--ok)}
+.dx{color:var(--bad);text-decoration:line-through}
+.dm{color:var(--ok);font-weight:600}
+.fb{margin:10px 0;padding:10px 12px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}
+.sh{width:100%;max-height:82vh;overflow:auto;background:var(--card);border-top:1px solid var(--acc);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.pos{background:var(--pill);color:var(--acc);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px}
+.cw{font-size:26px;font-weight:600;background:var(--tg);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.cd h4{margin:12px 0 4px;font-size:12px;letter-spacing:.08em;color:var(--mut);font-weight:500}
+.cd ul{margin:0;padding-left:20px}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:#000;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--edge)}
+.bn button{flex:1;border:0;background:none;color:var(--mut);font-size:13px;padding:8px 0}
+.bn button.on{color:var(--acc)}
+.toast{position:fixed;left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#000;padding:10px 14px;border-radius:12px;z-index:50;font-size:14px}
+.rec{background:var(--bad)!important;color:#000!important;border:0!important}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">課程</h1><span class="zh s" id="sub"></span></header>
+<div id="plw" hidden><div class="fr"><div id="pl"></div></div></div>
+<main id="m"></main>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<nav class="bn"><button data-tab="lessons">課程</button><button data-tab="cards">我的單字</button><button data-tab="set">設定</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+let tab="lessons",L=null,mode="read",cur=0,rate=1,showZh=true,loop=false,busy="";
+let lessons=LS.get("lessons",[]),cards=LS.get("cards",[]);
+let dic={ans:null,ok:false},sh={res:null,rec:false};
+let yt=null,ytReady=false,ytId="",segTimer=null,contTimer=null;
+const norm=s=>String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true},5000)}
+function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?.6:.9;speechSynthesis.speak(u)}catch(e){toast("這個瀏覽器沒有語音朗讀")}}
+function ytIdOf(u){const m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:""}
+const fmtT=s=>s==null?"":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+/* ---------- Gemini ---------- */
+async function gem(parts,json){
+ const key=localStorage.getItem("gk"),model=localStorage.getItem("gm")||"gemini-2.5-flash";
+ if(!key)throw new Error("請先到「設定」輸入 Gemini API 金鑰");
+ const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts}],generationConfig:Object.assign({temperature:.2,maxOutputTokens:16000},json?{responseMimeType:"application/json"}:{})})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error((d.error&&d.error.message)||("HTTP "+r.status));
+ const t=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(p=>p.text||"").join("");
+ if(!t)throw new Error("沒有收到內容（可能被安全規則擋下）");
+ return json?JSON.parse(t.replace(/^\s*```(?:json)?/i,"").replace(/```\s*$/,"").trim()):t;
+}
+const P_SEG='You are building an English listening lesson from this YouTube video. Transcribe the English speech and split it into natural sentences (at most 25 words each), in order, covering the whole video. Return ONLY a JSON array. Each item: {"s": start time in seconds (number), "e": end time in seconds (number), "en": the sentence, "zh": Traditional Chinese (繁體中文) translation}. Times must be accurate to about half a second.';
+const P_TXT='Below is an English transcript, possibly with timestamps such as 0:12 or 01:02:03. Clean it up and split it into natural sentences (at most 25 words each), in order. Return ONLY a JSON array. Each item: {"s": start seconds or null if unknown, "e": end seconds or null, "en": the sentence, "zh": Traditional Chinese (繁體中文) translation}.';
+const P_CARD=(w,c)=>`Make an English vocabulary card for the word "${w}" as used in this sentence: "${c}". Return ONLY a JSON object: {"w": base form in lowercase (inflections reduced to the base form; -ly adverbs reduced to the root adjective), "m": [[part of speech like n. or v. or adj., Traditional Chinese meaning, short English definition]], "d": [[derived word, part of speech, Traditional Chinese meaning]] (2 to 3 items), "c": [[common collocation, Traditional Chinese meaning]] (exactly 3 items), "x": [[natural example sentence containing the word or an inflected form, Traditional Chinese translation]] (exactly 4 items)}.`;
+function normSeg(a){
+ if(!Array.isArray(a)||!a.length)throw new Error("AI 回傳的內容不是句子清單");
+ const seg=a.filter(x=>x&&x.en).map(x=>({s:typeof x.s==="number"?x.s:null,e:typeof x.e==="number"?x.e:null,en:String(x.en).trim(),zh:String(x.zh||"").trim()}));
+ seg.forEach((x,i)=>{if(x.s!=null&&(x.e==null||x.e<=x.s)){const n=seg[i+1];x.e=n&&n.s!=null&&n.s>x.s?n.s:x.s+4}});
+ return seg;
+}
+async function addLesson(url,title,txt){
+ const id=ytIdOf(url);if(!id){toast("看不懂這個 YouTube 網址");return}
+ busy="正在請 AI 切句與翻譯，可能需要 1～2 分鐘，請不要離開頁面…";render();
+ try{
+  const parts=txt&&txt.trim()?[{text:P_TXT+"\n\nTRANSCRIPT:\n"+txt}]:[{file_data:{file_uri:"https://www.youtube.com/watch?v="+id}},{text:P_SEG}];
+  const seg=normSeg(await gem(parts,true));
+  lessons.unshift({id:String(Date.now()),vid:id,title:(title||"").trim()||("YouTube "+id),seg});
+  LS.set("lessons",lessons);toast("已建立課程："+seg.length+" 句");
+ }catch(e){toast("失敗："+e.message)}
+ busy="";render();
+}
+/* ---------- YouTube player ---------- */
+function loadYT(cb){if(window.YT&&YT.Player){cb();return}window.onYouTubeIframeAPIReady=cb;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>toast("無法載入 YouTube 播放器");document.head.appendChild(s)}
+function setPlayer(id){
+ $("plw").hidden=false;
+ if(yt&&ytId===id)return;
+ ytId=id;ytReady=false;
+ loadYT(()=>{if(yt&&yt.loadVideoById){yt.cueVideoById(id);ytReady=true;return}yt=new YT.Player("pl",{videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ytReady=true},onError:e=>toast("影片無法播放（代碼 "+e.data+"），可能不允許嵌入")}})});
+}
+function stopTimers(){clearInterval(segTimer);clearInterval(contTimer)}
+function playSeg(i,slow){
+ const sg=L.seg[i];cur=i;stopTimers();paintCur();
+ if(sg.s==null||!ytReady||!yt||!yt.seekTo){say(sg.en,slow);return}
+ const r=slow?.5:rate;
+ try{yt.setPlaybackRate(r)}catch(e){}
+ yt.seekTo(Math.max(0,sg.s-.2),true);yt.playVideo();
+ segTimer=setInterval(()=>{const t=yt.getCurrentTime();if(t>=sg.e+.15){if(loop&&mode==="read")yt.seekTo(Math.max(0,sg.s-.2),true);else{yt.pauseVideo();stopTimers()}}},100);
+}
+function playAll(i){
+ stopTimers();cur=i;const sg=L.seg[i];
+ if(!ytReady||sg.s==null){toast("影片尚未準備好");return}
+ try{yt.setPlaybackRate(rate)}catch(e){}
+ yt.seekTo(Math.max(0,sg.s-.2),true);yt.playVideo();
+ contTimer=setInterval(()=>{const t=yt.getCurrentTime(),k=L.seg.findIndex(x=>x.s!=null&&t+.1>=x.s&&t<x.e);if(k>=0&&k!==cur){cur=k;paintCur(true)}if(t>L.seg[L.seg.length-1].e+.5){yt.pauseVideo();stopTimers()}},150);
+}
+function paintCur(scroll){document.querySelectorAll(".sn").forEach(e=>e.classList.toggle("on",+e.dataset.i===cur));if(scroll){const e=document.querySelector('.sn[data-i="'+cur+'"]');if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}}
+/* ---------- helpers ---------- */
+function diff(a,b){
+ const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/),an=A.map(norm),bn=B.map(norm);
+ const T=Array.from({length:A.length+1},()=>Array(B.length+1).fill(0));
+ for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)T[i][j]=an[i]===bn[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ const ua=new Set(),ub=new Set();let i=0,j=0,hit=0;
+ while(i<A.length&&j<B.length){if(an[i]===bn[j]){hit++;i++;j++}else if(T[i+1][j]>=T[i][j+1]){ua.add(i);i++}else{ub.add(j);j++}}
+ while(i<A.length)ua.add(i++);while(j<B.length)ub.add(j++);
+ return{you:A.map((w,k)=>ua.has(k)?`<span class="dx">${esc(w)}</span>`:esc(w)).join(" "),ans:B.map((w,k)=>ub.has(k)?`<span class="dm">${esc(w)}</span>`:esc(w)).join(" "),score:B.length?Math.round(hit/B.length*100):0};
+}
+const wordsHTML=t=>String(t).split(/([A-Za-z][A-Za-z’'-]*)/).map((p,i)=>i%2?`<span class="w" data-w="${esc(p)}">${esc(p)}</span>`:esc(p)).join("");
+function cardHTML(c,btns){return `<div class="cd"><div><span class="cw">${esc(c.w)}</span> ${[...new Set(c.m.map(m=>m[0]))].map(p=>`<span class="pos">${esc(p)}</span>`).join(" ")} <button class="sm" data-say="${esc(c.w)}">發音</button></div><h4>詞性・中翻・英翻</h4><ul>${c.m.map(m=>`<li><b>${esc(m[0])}</b> ${esc(m[1])}<div>${esc(m[2])}</div></li>`).join("")}</ul><h4>衍生詞</h4><ul>${c.d.map(x=>`<li><b>${esc(x[0])}</b> ${esc(x[1])} <span class="zh">${esc(x[2])}</span></li>`).join("")}</ul><h4>常見搭配</h4><ul>${c.c.map(x=>`<li>${esc(x[0])} <span class="zh">${esc(x[1])}</span></li>`).join("")}</ul><h4>例句</h4><ul>${c.x.map(x=>`<li>${esc(x[0])} <button class="sm" data-say="${esc(x[0])}">發音</button><div class="zh">${esc(x[1])}</div></li>`).join("")}</ul>${btns||""}</div>`}
+function dupOf(c){
+ const w=c.w.toLowerCase();
+ const ex=cards.find(k=>k.w.toLowerCase()===w);if(ex)return ex.w+"（相同單字）";
+ const fam=cards.find(k=>(k.d||[]).some(x=>String(x[0]).toLowerCase()===w)||(c.d||[]).some(x=>String(x[0]).toLowerCase()===k.w.toLowerCase()));
+ return fam?fam.w+"（同詞族）":"";
+}
+function sheet(h){const s=$("sheet");s.innerHTML='<div class="sh">'+h+"</div>";s.hidden=false}
+async function lookup(word,ctx){
+ sheet(`<p class="msg">正在查詢 <b>${esc(word)}</b>…</p>`);
+ try{
+  const c=await gem([{text:P_CARD(word,ctx)}],true);
+  if(!c||!c.w||!Array.isArray(c.m)||!Array.isArray(c.x))throw new Error("AI 回傳格式不完整，請再試一次");
+  c.w=String(c.w).toLowerCase();c.d=c.d||[];c.c=c.c||[];
+  const d=dupOf(c);
+  sh.res=c;
+  sheet(cardHTML(c,d?`<div class="fb">字庫裡已經有：${esc(d)}，不重複儲存。</div><button class="go alt" data-act="close">關閉</button>`:`<button class="go" data-act="save">儲存到我的單字</button><button class="go alt" data-act="close">不儲存</button>`));
+ }catch(e){sheet(`<p class="msg">失敗：${esc(e.message)}</p><button class="go alt" data-act="close">關閉</button>`)}
+}
+/* ---------- views ---------- */
+function lessonsView(){
+ $("ttl").textContent="課程";$("sub").textContent="";
+ M.innerHTML=`<div class="box"><h2>新增課程</h2><input type="url" id="u" placeholder="貼上 YouTube 連結"><input type="text" id="t" placeholder="課程名稱（可不填）"><textarea id="tx" placeholder="（可選）也可以貼上英文轉錄稿，留空就直接讓 AI 讀影片"></textarea><button class="go" data-act="add"${busy?" disabled":""}>${busy?"處理中…":"建立課程"}</button>${busy?`<p class="zh s">${esc(busy)}</p>`:'<p class="zh s">建議使用 15 分鐘內、有清楚英文語音的公開影片。</p>'}</div>${lessons.length?lessons.map(l=>`<button class="ls" data-open="${l.id}"><b>${esc(l.title)}</b><span>${l.seg.length} 句・${esc(l.vid)}</span></button>`).join(""):'<p class="msg">還沒有課程</p>'}`;
+}
+function lessonView(){
+ $("ttl").textContent="學習";$("sub").textContent=L.title.slice(0,18);
+ const tabs=`<div class="seg"><button data-m="read" class="${mode==="read"?"on":""}">閱讀</button><button data-m="dict" class="${mode==="dict"?"on":""}">聽寫</button><button data-m="shadow" class="${mode==="shadow"?"on":""}">跟讀</button></div>`;
+ const sg=L.seg[cur],top=`<button class="sm" data-act="back">‹ 課程</button>`;
+ let body="";
+ if(mode==="read"){
+  body=`<div class="row"><button class="sm" data-rate="1">1×</button><button class="sm" data-rate=".75">0.75×</button><button class="sm" data-rate=".5">0.5×</button><button class="sm${loop?" on":""}" data-act="loop">單句循環</button><button class="sm${showZh?" on":""}" data-act="zh">中文</button><button class="sm" data-act="all">連續播放</button></div>${L.seg.map((x,i)=>`<div class="sn${i===cur?" on":""}" data-i="${i}"><button class="pl" data-pl="${i}" aria-label="播放">▶</button><div class="tx"><div>${wordsHTML(x.en)}</div>${showZh?`<div class="zh s">${esc(x.zh)}</div>`:""}${x.s!=null?`<div class="zh s">${fmtT(x.s)}</div>`:""}</div></div>`).join("")}<p class="zh s">點句子裡的任一單字，可以請 AI 做成單字卡。</p>`;
+ }else if(mode==="dict"){
+  body=`<div class="zh s">第 ${cur+1} / ${L.seg.length} 句</div><div class="row"><button class="sm" data-pl="${cur}">▶ 播放這句</button><button class="sm" data-pl="${cur}" data-slow="1">慢速</button></div><textarea id="ans" rows="3" placeholder="輸入你聽到的整句話"${dic.ans!=null?" readonly":""}>${dic.ans!=null?esc(dic.ans):""}</textarea>${dic.ans==null?`<button class="go" data-act="dsub">送出</button>`:(()=>{const d=diff(dic.ans,sg.en);return `<div class="fb">${dic.ok?"全對！":"有地方不對，整句算錯。"}<div>你的答案：${d.you}</div><div>正確：${d.ans}</div><div class="zh">${esc(sg.zh)}</div></div><button class="go" data-act="dnext">${cur+1>=L.seg.length?"回到第一句":"下一句"}</button>`})()}`;
+ }else{
+  body=`<div class="zh s">第 ${cur+1} / ${L.seg.length} 句</div><div class="big">${wordsHTML(sg.en)}</div><div class="zh">${esc(sg.zh)}</div><div class="row"><button class="sm" data-pl="${cur}">▶ 聽原聲</button><button class="sm" data-pl="${cur}" data-slow="1">慢速</button><button class="sm${sh.rec?" rec":""}" data-act="rec">${sh.rec?"錄音中…":"🎤 跟讀"}</button></div>${sh.res?`<div class="fb"><div>相似度 ${sh.res.score}%</div><div>你唸的：${sh.res.you}</div><div>正確：${sh.res.ans}</div></div>`:""}<div class="row"><button class="sm" data-act="sprev">上一句</button><button class="sm" data-act="snext">下一句</button></div><p class="zh s">需要瀏覽器支援語音辨識（iPhone Safari、Chrome 通常可以），第一次會詢問麥克風權限。</p>`;
+ }
+ M.innerHTML=top+tabs+body;
+ document.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("on",+b.dataset.rate===rate));
+ const sp=$("ans");if(sp&&!sp.readOnly)sp.focus({preventScroll:true});
+}
+function cardsView(){
+ $("ttl").textContent="我的單字";$("sub").textContent=cards.length+" 張";
+ M.innerHTML=(cards.length?`<div class="row"><button class="sm" data-act="exp">匯出 JSON</button></div>`:"")+(cards.length?cards.map((c,i)=>`<div class="box">${cardHTML(c,`<button class="sm" data-del="${i}" style="margin-top:10px">刪除</button>`)}</div>`).join(""):'<p class="msg">還沒有單字卡。在課程裡點單字就能建立。</p>');
+}
+function setView(){
+ $("ttl").textContent="設定";$("sub").textContent="";
+ M.innerHTML=`<div class="box"><h2>Gemini API 金鑰</h2><p class="zh s">到 Google AI Studio 建立金鑰，貼在這裡。金鑰只存在這支手機的瀏覽器裡。</p><input type="password" id="gk" placeholder="API 金鑰" value="${esc(localStorage.getItem("gk")||"")}" autocomplete="off"><input type="text" id="gm" placeholder="模型名稱" value="${esc(localStorage.getItem("gm")||"gemini-2.5-flash")}"><button class="go" data-act="sk">儲存</button></div><div class="box"><h2>資料</h2><p class="zh s">課程和單字只存在這個瀏覽器。換手機前請先匯出備份。</p><button class="go alt" data-act="bk">匯出全部資料</button><input type="file" id="imp" accept="application/json" style="margin-top:10px;max-width:100%"><button class="go alt" data-act="im">匯入備份</button></div>`;
+}
+const M=$("m");
+function render(){
+ document.querySelectorAll(".bn button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+ $("plw").hidden=!(tab==="lessons"&&L);
+ if(tab==="lessons"){L?lessonView():lessonsView()}else if(tab==="cards")cardsView();else setView();
+}
+function dl(name,obj){const b=new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function startRec(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("這個瀏覽器不支援語音辨識");return}
+ if(sh.rec)return;
+ const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;sh.rec=true;sh.res=null;render();
+ r.onresult=e=>{sh.res=diff(e.results[0][0].transcript,L.seg[cur].en);sh.rec=false;render()};
+ r.onerror=e=>{sh.rec=false;toast("語音辨識失敗："+e.error);render()};
+ r.onend=()=>{if(sh.rec){sh.rec=false;render()}};
+ try{r.start()}catch(e){sh.rec=false;toast("無法啟動語音辨識");render()}
+}
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-tab],[data-open],[data-m],[data-pl],[data-w],[data-rate],[data-act],[data-say],[data-del],#sheet");if(!t)return;
+ const d=t.dataset;
+ if(t.id==="sheet"){if(e.target===t)t.hidden=true;return}
+ if(d.say!==undefined){say(d.say);return}
+ if(d.tab){tab=d.tab;stopTimers();try{yt&&yt.pauseVideo()}catch(x){}render();scrollTo(0,0);return}
+ if(d.open){L=lessons.find(l=>l.id===d.open);cur=0;mode="read";dic={ans:null,ok:false};sh.res=null;render();setPlayer(L.vid);scrollTo(0,0);return}
+ if(d.m){mode=d.m;stopTimers();dic={ans:null,ok:false};sh.res=null;render();return}
+ if(d.pl!==undefined){playSeg(+d.pl,!!d.slow);if(mode==="read")paintCur();return}
+ if(d.w){const row=t.closest(".sn");lookup(d.w,L?L.seg[row?+row.dataset.i:cur].en:"");return}
+ if(d.rate){rate=+d.rate;document.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("on",+b.dataset.rate===rate));return}
+ if(d.del!==undefined){if(confirm("刪除這張單字卡？")){cards.splice(+d.del,1);LS.set("cards",cards);render()}return}
+ switch(d.act){
+  case"add":addLesson($("u").value,$("t").value,$("tx").value);break;
+  case"back":stopTimers();try{yt&&yt.pauseVideo()}catch(x){}L=null;render();break;
+  case"loop":loop=!loop;t.classList.toggle("on",loop);break;
+  case"zh":showZh=!showZh;render();break;
+  case"all":playAll(cur);break;
+  case"dsub":{const v=$("ans").value;if(!v.trim()){toast("請先輸入答案");break}dic.ans=v;dic.ok=norm(v)===norm(L.seg[cur].en);render();break}
+  case"dnext":cur=(cur+1)%L.seg.length;dic={ans:null,ok:false};render();playSeg(cur);break;
+  case"rec":startRec();break;
+  case"snext":cur=(cur+1)%L.seg.length;sh.res=null;render();break;
+  case"sprev":cur=(cur-1+L.seg.length)%L.seg.length;sh.res=null;render();break;
+  case"close":$("sheet").hidden=true;break;
+  case"save":if(sh.res){cards.unshift(sh.res);LS.set("cards",cards);toast("已儲存："+sh.res.w)}$("sheet").hidden=true;break;
+  case"exp":dl("my-words.json",cards);break;
+  case"sk":localStorage.setItem("gk",$("gk").value.trim());localStorage.setItem("gm",$("gm").value.trim()||"gemini-2.5-flash");toast("已儲存");break;
+  case"bk":dl("study-backup.json",{lessons,cards});break;
+  case"im":{const f=$("imp").files[0];if(!f){toast("請先選擇備份檔");break}try{const j=JSON.parse(await f.text());if(Array.isArray(j.lessons))lessons=j.lessons;if(Array.isArray(j.cards))cards=j.cards;LS.set("lessons",lessons);LS.set("cards",cards);toast("已匯入");render()}catch(x){toast("備份檔格式不正確")}break}
+ }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ans"&&!e.isComposing&&!e.shiftKey){e.preventDefault();const b=document.querySelector('[data-act="dsub"]');if(b)b.click()}});
+render();
+</script>
+</body>
+</html>
